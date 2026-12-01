@@ -10,8 +10,8 @@ export function pay({ email, amount, ref, metadata, onSuccess, onCancel }) {
     onClose: onCancel,
   }).openIframe()
 }
-// Confirms the payment with Paystack via a Netlify function that holds the secret key.
+// Confirms the payment with Paystack via a serverless function that holds the secret key.
 export async function verify(reference) {
   if (!import.meta.env.PROD) return true // local dev has no function running
-  try { const r = await fetch(`/.netlify/functions/verify?reference=${encodeURIComponent(reference)}`); return (await r.json()).ok === true } catch { return false }
+  try { const r = await fetch(`/api/verify?reference=${encodeURIComponent(reference)}`); return (await r.json()).ok === true } catch { return false }
 }
